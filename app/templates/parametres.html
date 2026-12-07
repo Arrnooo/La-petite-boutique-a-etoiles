@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block titre %}Paramètres{% endblock %}
+{% block syncmeta %}{% endblock %}
+{% block syncjs %}{% endblock %}
+{% block contenu %}
+<div class="ligne"><h1 class="grow">⚙️ Paramètres</h1>
+  <form method="post" action="/parametres/quitter"><button class="clair petit">🔒 Verrouiller</button></form></div>
+<p class="petit gris">Reverrouillage automatique après inactivité.</p>
+
+<h2 id="enfants">Enfants</h2>
+{% for e in enfants %}
+<div class="carte">
+  <form method="post" action="/parametres/enfants/{{ e.id }}/modifier" class="ligne">
+    <input name="nom" value="{{ e.nom }}" class="grow" required>
+    <label style="margin:0"><input type="checkbox" name="actif" value="1" {{ 'checked' if e.actif }}> actif</label>
+    <button class="petit">OK</button>
+  </form>
+  <form method="post" action="/parametres/enfants/{{ e.id }}/pin" class="ligne" style="margin-top:8px">
+    <input class="pin" style="font-size:1em" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" name="pin" placeholder="Nouveau PIN" required>
+    <button class="clair petit">Changer le PIN</button>
+    {% if e.bloque_jusqu_a or e.essais_rates %}<button class="ko petit" formaction="/parametres/enfants/{{ e.id }}/debloquer" formnovalidate>Débloquer</button>{% endif %}
+  </form>
+</div>
+{% endfor %}
+<form method="post" action="/parametres/enfants/ajouter" class="carte rose">
+  <strong>Ajouter un enfant</strong>
+  <div class="grille"><div><label>Prénom</label><input name="nom" required></div>
+  <div><label>PIN (4 chiffres)</label><input class="pin" style="font-size:1em" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" name="pin" required></div></div>
+  <div class="btns"><button class="rose">Ajouter</button></div>
+</form>
+
+<h2 id="catalogue">Boutique des privilèges</h2>
+<p class="petit gris">Modifier un prix n'affecte pas les achats déjà faits. Décocher « actif » masque l'article.</p>
+{% for a in privileges %}
+<form method="post" action="/parametres/catalogue/{{ a.id }}/modifier" class="carte ligne" style="flex-wrap:wrap">
+  <input name="emoji" value="{{ a.emoji }}" style="width:3.2em" maxlength="8">
+  <input name="nom" value="{{ a.nom }}" class="grow" required>
+  <input type="number" name="prix" value="{{ a.prix }}" min="0" required>⭐
+  <input type="number" name="ordre" value="{{ a.ordre }}" style="width:4em" title="ordre">
+  <label style="margin:0"><input type="checkbox" name="actif" value="1" {{ 'checked' if a.actif }}> actif</label>
+  <button class="petit">OK</button>
+</form>
+{% endfor %}
+<form method="post" action="/parametres/catalogue/ajouter" class="carte rose ligne" style="flex-wrap:wrap">
+  <input name="emoji" placeholder="🎁" style="width:3.2em" maxlength="8">
+  <input name="nom" placeholder="Nouveau privilège" class="grow" required>
+  <input type="number" name="prix" value="10" min="0" required>⭐
+  <input type="hidden" name="ordre" value="99">
+  <button class="rose petit">Ajouter</button>
+</form>
+
+<h2 id="bonus">Bonus (checklist)</h2>
+{% for b in bonus %}
+<form method="post" action="/parametres/bonus/{{ b.id }}/modifier" class="carte ligne" style="flex-wrap:wrap">
+  <input name="emoji" value="{{ b.emoji }}" style="width:3.2em" maxlength="8">
+  <input name="nom" value="{{ b.nom }}" class="grow" required>
+  <input type="number" name="etoiles" value="{{ b.etoiles }}" min="1" required>⭐
+  <select name="frequence"><option value="jour" {{ 'selected' if b.frequence=='jour' }}>chaque jour</option><option value="weekend" {{ 'selected' if b.frequence=='weekend' }}>weekend</option></select>
+  <input type="hidden" name="ordre" value="{{ b.ordre }}">
+  <label style="margin:0"><input type="checkbox" name="actif" value="1" {{ 'checked' if b.actif }}> actif</label>
+  <button class="petit">OK</button>
+</form>
+{% endfor %}
+<form method="post" action="/parametres/bonus/ajouter" class="carte rose ligne" style="flex-wrap:wrap">
+  <input name="emoji" placeholder="⭐" style="width:3.2em" maxlength="8">
+  <input name="nom" placeholder="Nouveau bonus" class="grow" required>
+  <input type="number" name="etoiles" value="1" min="1" required>⭐
+  <select name="frequence"><option value="jour">chaque jour</option><option value="weekend">weekend</option></select>
+  <input type="hidden" name="ordre" value="99">
+  <button class="rose petit">Ajouter</button>
+</form>
+
+<h2 id="reglages">Réglages</h2>
+<form method="post" action="/parametres/reglages" class="carte">
+  <div class="grille">
+    <div><label>Paye hebdo (⭐, 0 = off)</label><input type="number" name="paye_hebdo" value="{{ reglages.paye_hebdo }}" min="0" required></div>
+    <div><label>Compensation annulation (%)</label><input type="number" name="penalite_pct" value="{{ reglages.penalite_pct }}" min="0" max="100" required></div>
+    <div><label>Essais avant blocage</label><input type="number" name="verrou_essais" value="{{ reglages.verrou_essais }}" min="1" required></div>
+    <div><label>Durée du blocage (min)</label><input type="number" name="verrou_minutes" value="{{ reglages.verrou_minutes }}" min="1" required></div>
+    <div><label>Verrou Paramètres (s)</label><input type="number" name="timeout_parametres_s" value="{{ reglages.timeout_parametres_s }}" min="30" required></div>
+  </div>
+  <div class="btns"><button>Enregistrer</button></div>
+</form>
+
+<h2 id="parents">Parents</h2>
+{% for p in parents %}
+<form method="post" action="/parametres/parents/{{ p.id }}" class="carte ligne">
+  <input name="nom" value="{{ p.nom }}" class="grow" required><button class="petit">OK</button>
+</form>
+{% endfor %}
+
+<h2 id="code">Code parent</h2>
+<form method="post" action="/parametres/code" class="carte" autocomplete="off">
+  <div class="grille">
+    <div><label>Code actuel</label><input class="pin" style="font-size:1em" type="password" inputmode="numeric" pattern="\d{6}" maxlength="6" name="ancien" required></div>
+    <div><label>Nouveau code</label><input class="pin" style="font-size:1em" type="password" inputmode="numeric" pattern="\d{6}" maxlength="6" name="nouveau" required></div>
+  </div>
+  <div class="btns"><button>Changer le code</button></div>
+</form>
+{% endblock %}

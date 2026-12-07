@@ -1,0 +1,16 @@
+<div class="btns">
+  <form class="inline" method="post" action="/achats/{{ l.id }}">
+    <input type="hidden" name="retour" value="{{ request.url.path }}">
+    <button class="ok petit" name="action" value="honorer">✔ Honoré</button>
+    {% if l.statut == 'a_honorer' %}<button class="clair petit" name="action" value="reporter">⏳ Reporter</button>{% endif %}
+  </form>
+  <details>
+    <summary>Annuler…</summary>
+    <form method="post" action="/achats/{{ l.id }}" style="margin-top:8px">
+      <input type="hidden" name="retour" value="{{ request.url.path }}">
+      <label><input type="radio" name="penalite" value="non" checked> Rembourser {{ l.prix_fige }} ⭐ sans pénalité (météo, imprévu…)</label>
+      <label><input type="radio" name="penalite" value="oui"> Rembourser + compensation ({{ penalite_pct }} %, c'est nous qui annulons)</label>
+      <button class="ko petit" name="action" value="annuler">Confirmer l'annulation</button>
+    </form>
+  </details>
+</div>

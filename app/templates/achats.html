@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titre %}À honorer{% endblock %}
+{% block contenu %}
+<h1>🎁 Achats à honorer</h1>
+{% for l in lignes %}
+<div class="carte rose">
+  <div class="ligne"><span class="emoji">{{ l.emoji }}</span>
+    <div class="grow"><strong>{{ l.enfant_nom }}</strong> — {{ l.nom }}
+      <div class="petit gris">acheté le {{ l.achete_le[:10] }}{% if l.statut == 'reporte' %} · reporté{% endif %}</div></div>
+    <span class="prix">{{ l.prix_fige }} ⭐</span></div>
+  {% include "_actions_achat.html" %}
+</div>
+{% else %}<p class="gris">Rien à honorer pour l'instant. 🎉</p>{% endfor %}
+{% endblock %}

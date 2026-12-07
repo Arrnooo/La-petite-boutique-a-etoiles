@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block syncmeta %}{% endblock %}
+{% block syncjs %}{% endblock %}
+{% block contenu %}
+<h1>🔒 Paramètres</h1>
+<form method="post" action="/parametres/connexion" class="carte" autocomplete="off">
+  {% if premiere_fois %}
+  <p>Première utilisation : choisissez un <strong>code parent à 6 chiffres</strong>. Il protège cet onglet.</p>
+  <label>Nouveau code</label><input class="pin" type="password" inputmode="numeric" pattern="\d{6}" maxlength="6" name="code" required>
+  <label>Confirmer le code</label><input class="pin" type="password" inputmode="numeric" pattern="\d{6}" maxlength="6" name="code2" required>
+  {% else %}
+  <label>Code parent</label><input class="pin" type="password" inputmode="numeric" pattern="\d{6}" maxlength="6" name="code" required autofocus>
+  {% endif %}
+  <div class="btns"><button>Entrer</button></div>
+</form>
+{% endblock %}

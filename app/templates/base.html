@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7c5cbf">
+<title>{% block titre %}Banque à étoiles{% endblock %}</title>
+<link rel="icon" type="image/png" href="/static/icon-192.png">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<link rel="stylesheet" href="/static/style.css">
+{% block syncmeta %}{% if etat %}<meta name="etat" content="{{ etat }}">{% endif %}{% endblock %}
+</head>
+<body>
+<nav>
+  <a href="/">⭐ Accueil</a>
+  <a href="/achats">À honorer</a>
+  <a href="/parametres">⚙️ Paramètres</a>
+  {% if parent %}<a class="qui" href="/qui">👤 {{ parent.nom }}</a>{% endif %}
+</nav>
+<main>
+  {% if msg %}<div class="msg">{{ msg }}</div>{% endif %}
+  {% if err %}<div class="err">{{ err }}</div>{% endif %}
+  {% block contenu %}{% endblock %}
+</main>
+{% block syncjs %}{% if etat %}<script src="/static/sync.js"></script>{% endif %}{% endblock %}
+</body>
+</html>

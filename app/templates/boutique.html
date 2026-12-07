@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block titre %}Boutique de {{ enfant.nom }}{% endblock %}
+{% block contenu %}
+<h1>🛍️ La boutique des privilèges</h1>
+<p>{{ enfant.nom }} a <strong>{{ solde }} ⭐</strong></p>
+<form method="post" id="f" autocomplete="off">
+{% for a in articles %}
+  <div class="carte rose ligne article">
+    <span class="emoji">{{ a.emoji }}</span>
+    <div class="grow">{{ a.nom }}</div>
+    <span class="prix">{{ a.prix }} ⭐</span>
+    <div class="qte" data-prix="{{ a.prix }}">
+      <button type="button" class="clair" data-d="-1" aria-label="moins">−</button>
+      <output>0</output>
+      <button type="button" data-d="1" aria-label="plus">+</button>
+      <input type="hidden" name="qty_{{ a.id }}" value="0">
+    </div>
+  </div>
+{% endfor %}
+<div class="barre"><div class="in">
+  <div>Total : <strong id="total">0</strong> ⭐ <span id="alerte" class="moins petit"></span></div>
+  <input class="pin" name="pin" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="PIN" required>
+  <button class="rose" id="payer" disabled>Payer</button>
+</div></div>
+</form>
+<script>
+const solde = {{ solde }}, max = {{ max_par_article }};
+const total = document.getElementById('total'), payer = document.getElementById('payer'), alerte = document.getElementById('alerte');
+function maj(){
+  let t = 0;
+  document.querySelectorAll('.qte').forEach(q => t += +q.dataset.prix * +q.querySelector('input').value);
+  total.textContent = t;
+  alerte.textContent = t > solde ? '(solde insuffisant)' : '';
+  payer.disabled = !(t > 0 && t <= solde);
+}
+document.querySelectorAll('.qte').forEach(q => {
+  const inp = q.querySelector('input'), out = q.querySelector('output');
+  q.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    const v = Math.min(max, Math.max(0, +inp.value + +b.dataset.d));
+    inp.value = v; out.textContent = v; maj();
+  }));
+});
+</script>
+{% endblock %}

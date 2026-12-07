@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titre %}Checklist de {{ enfant.nom }}{% endblock %}
+{% block contenu %}
+<h1>✅ Checklist de {{ enfant.nom }}</h1>
+<div class="ligne">
+  {% if precedent %}<a class="btn clair petit" href="?d={{ precedent.isoformat() }}">←</a>{% else %}<span></span>{% endif %}
+  <div class="grow" style="text-align:center"><strong>{{ "Aujourd'hui" if est_aujourdhui else jour.strftime('%d/%m/%Y') }}</strong>
+    <div class="petit gris">Solde : {{ solde }} ⭐</div></div>
+  {% if suivant %}<a class="btn clair petit" href="?d={{ suivant.isoformat() }}">→</a>{% else %}<span></span>{% endif %}
+</div>
+{% for i in items %}
+<form method="post" class="carte ligne {{ 'fait' if i.fait }}">
+  <input type="hidden" name="bonus_id" value="{{ i.id }}">
+  <input type="hidden" name="d" value="{{ jour.isoformat() }}">
+  <span class="emoji">{{ i.emoji }}</span>
+  <div class="grow">{{ i.nom }}<div class="petit gris">+{{ i.etoiles }} ⭐{% if i.frequence == 'weekend' %} · weekend{% endif %}</div></div>
+  {% if i.fait %}<button class="clair petit" name="action" value="decocher" title="Corriger une erreur">↩ Annuler</button>
+  {% else %}<button class="ok" name="action" value="cocher">+{{ i.etoiles }} ⭐</button>{% endif %}
+</form>
+{% else %}<p class="gris">Aucun bonus ce jour-là.</p>{% endfor %}
+{% endblock %}

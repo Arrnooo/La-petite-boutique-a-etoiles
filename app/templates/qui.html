@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Qui utilise ce téléphone ?</h1>
+<p class="gris">Réglé une seule fois par téléphone : sert à indiquer qui a fait chaque opération dans l'historique.</p>
+<form method="post" action="/qui">
+  <input type="hidden" name="retour" value="{{ retour }}">
+  <div class="btns">
+  {% for p in parents %}<button name="parent_id" value="{{ p.id }}" class="btn">Je suis {{ p.nom }}</button>{% endfor %}
+  </div>
+</form>
+{% endblock %}

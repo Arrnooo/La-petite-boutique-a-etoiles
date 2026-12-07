@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Banque à étoiles</string>
+    <string name="titre_adresse">Adresse du serveur</string>
+    <string name="message_adresse">Exemple : http://192.168.1.50:8000\nWireGuard doit être actif hors de la maison.</string>
+    <string name="enregistrer">Enregistrer</string>
+    <string name="annuler">Annuler</string>
+    <string name="adresse_invalide">Adresse invalide</string>
+</resources>

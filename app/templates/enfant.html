@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titre %}{{ enfant.nom }}{% endblock %}
+{% block contenu %}
+<h1>{{ enfant.nom }}</h1>
+<div class="carte">
+  <div class="solde">{{ solde }} <small>⭐ compte courant</small></div>
+  {% if epargne %}<p class="gris">Épargne : {{ epargne }} ⭐</p>{% endif %}
+  <div class="btns">
+    <a class="btn rose" href="/enfant/{{ enfant.id }}/boutique">🛍️ Boutique</a>
+    <a class="btn" href="/enfant/{{ enfant.id }}/checklist">✅ Checklist</a>
+    <a class="btn clair" href="/enfant/{{ enfant.id }}/historique">📒 Relevé</a>
+  </div>
+</div>
+<h2>Achats à honorer</h2>
+{% for l in lignes %}
+<div class="carte rose">
+  <div class="ligne"><span class="emoji">{{ l.emoji }}</span><div class="grow">{{ l.nom }}<div class="petit gris">acheté le {{ l.achete_le[:10] }}{% if l.statut == 'reporte' %} · reporté{% endif %}</div></div><span class="prix">{{ l.prix_fige }} ⭐</span></div>
+  {% include "_actions_achat.html" %}
+</div>
+{% else %}<p class="gris">Rien en attente.</p>{% endfor %}
+{% endblock %}

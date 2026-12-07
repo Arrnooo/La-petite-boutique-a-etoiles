@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titre %}Relevé de {{ enfant.nom }}{% endblock %}
+{% block contenu %}
+<h1>📒 Relevé de {{ enfant.nom }}</h1>
+<div class="carte"><div class="solde">{{ solde }} <small>⭐</small></div></div>
+<details class="carte">
+  <summary>Ajouter / retirer des étoiles à la main</summary>
+  <form method="post" action="/enfant/{{ enfant.id }}/ajuster">
+    <div class="grille">
+      <div><label>Sens</label><select name="sens"><option value="ajout">Ajouter</option><option value="retrait">Retirer</option></select></div>
+      <div><label>Étoiles</label><input type="number" name="montant" min="1" max="1000" value="1" required></div>
+    </div>
+    <label>Commentaire (obligatoire)</label>
+    <input name="commentaire" style="width:100%" required placeholder="ex. bonus gentillesse, cadeau mamie…">
+    <div class="btns"><button>Enregistrer</button></div>
+  </form>
+</details>
+<table>
+<tr><th>Date</th><th>Détail</th><th style="text-align:right">⭐</th><th style="text-align:right">Solde</th></tr>
+{% for m in mouvements %}
+<tr>
+  <td>{{ m.cree_le[8:10] }}/{{ m.cree_le[5:7] }}<br><span class="gris petit">{{ m.cree_le[11:16] }}</span></td>
+  <td>{{ m.commentaire or m.type }}<div class="gris petit">{{ m.type }}{% if m.parent_nom %} · {{ m.parent_nom }}{% endif %}</div></td>
+  <td class="num {{ 'plus' if m.montant > 0 else 'moins' }}">{{ '+' if m.montant > 0 }}{{ m.montant }}</td>
+  <td class="num">{{ m.solde_apres }}</td>
+</tr>
+{% else %}<tr><td colspan="4" class="gris">Aucun mouvement.</td></tr>{% endfor %}
+</table>
+{% endblock %}

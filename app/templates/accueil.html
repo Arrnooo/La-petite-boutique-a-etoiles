@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Banque à étoiles</h1>
+{% if total_attente %}<a class="btn rose" href="/achats">🎁 {{ total_attente }} achat(s) à honorer</a>{% endif %}
+{% for e in enfants %}
+<div class="carte">
+  <div class="ligne">
+    <div class="grow"><strong style="font-size:1.2em">{{ e.nom }}</strong>
+      {% if attente.get(e.id) %}<span class="badge">{{ attente[e.id] }} à honorer</span>{% endif %}</div>
+    <div class="solde">{{ soldes.get(e.id, 0) }} <small>⭐</small></div>
+  </div>
+  <div class="btns">
+    <a class="btn rose" href="/enfant/{{ e.id }}/boutique">🛍️ Boutique</a>
+    <a class="btn" href="/enfant/{{ e.id }}/checklist">✅ Checklist</a>
+    <a class="btn clair" href="/enfant/{{ e.id }}/historique">📒 Relevé</a>
+    <a class="btn clair" href="/enfant/{{ e.id }}">Détail</a>
+  </div>
+</div>
+{% else %}
+<div class="carte"><p>Aucun enfant pour l'instant.</p>
+<a class="btn" href="/parametres#enfants">Ajouter un enfant dans les paramètres</a></div>
+{% endfor %}
+{% endblock %}

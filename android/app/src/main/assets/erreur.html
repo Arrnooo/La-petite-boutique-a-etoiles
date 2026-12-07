@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+       background:#fffaf4;color:#2d2540;font:17px/1.4 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+  .star{font-size:64px}
+  h1{font-size:1.3em;margin:.4em 0}
+  p{color:#8a819c;max-width:22em}
+  button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;margin:6px;background:#7c5cbf;color:#fff}
+  button.clair{background:#ece6fa;color:#7c5cbf}
+  code{background:#ece6fa;border-radius:6px;padding:2px 6px;word-break:break-all}
+</style></head>
+<body>
+  <div class="star">⭐</div>
+  <h1>Serveur injoignable</h1>
+  <p>Vérifiez que <strong>WireGuard</strong> est actif et que le conteneur est démarré.</p>
+  <p>Adresse : <code id="adresse"></code></p>
+  <p id="essai" style="font-size:.85em">Nouvelle tentative automatique toutes les 5 secondes…</p>
+  <div>
+    <button onclick="EtoilesApp.retry()">Réessayer</button>
+    <button class="clair" onclick="EtoilesApp.changeAddress()">Changer l'adresse</button>
+  </div>
+<script>
+  try { document.getElementById('adresse').textContent = EtoilesApp.getAddress(); } catch (e) {}
+  setTimeout(function () { try { EtoilesApp.retry(); } catch (e) {} }, 5000);
+</script>
+</body></html>
