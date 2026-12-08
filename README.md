@@ -131,7 +131,28 @@ Elle ne contient aucune donnée : tout vit sur le serveur, donc **l'APK n'a jama
 3. Récupérez `banque-a-etoiles.apk` :
    - dans **Releases** (« APK Android (dernière version) ») : téléchargement direct depuis le téléphone ;
    - ou dans l'onglet Actions → l'exécution → *Artifacts* (archive zip à décompresser).
-4. Sur le téléphone, ouvrez le fichier et autorisez l'installation depuis cette source. L'APK est signée avec la clé de debug : elle s'installe sans problème mais n'est pas destinée au Play Store.
+4. Sur le téléphone, ouvrez le fichier et autorisez l'installation depuis cette source. L'APK est signée avec votre propre clé (voir ci-dessous) : les mises à jour futures s'installent par-dessus la version existante.
+
+### Clé de signature (secrets GitHub)
+
+La compilation exige 3 secrets dans le dépôt (**Settings → Secrets and variables → Actions → New repository secret**) :
+
+| Secret | Contenu |
+|---|---|
+| `KEYSTORE_BASE64` | le fichier `.jks` encodé en base64 (une seule ligne) |
+| `KEYSTORE_PASSWORD` | mot de passe du magasin de clés (le même protège la clé : format PKCS12) |
+| `KEY_ALIAS` | alias de la clé |
+
+Pour créer votre propre clé (recommandé : elle ne quitte alors jamais votre ordinateur) :
+
+```bash
+keytool -genkeypair -keystore etoiles-release.jks -storetype PKCS12 -alias etoiles \
+  -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Banque a etoiles, O=Famille"
+base64 -w0 etoiles-release.jks      # à coller dans KEYSTORE_BASE64 (sous macOS : base64 -i fichier)
+```
+
+**Conservez le `.jks` et son mot de passe en lieu sûr, hors du dépôt** : sans eux, impossible de publier une mise à jour qui s'installe par-dessus l'ancienne
+(il faudrait désinstaller l'appli). Si vous passez d'une ancienne APK « debug » à une APK signée, désinstallez d'abord l'ancienne.
 
 Si la compilation échoue, ouvrez l'exécution dans l'onglet Actions et copiez le message d'erreur.
 

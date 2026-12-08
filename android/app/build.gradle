@@ -14,9 +14,23 @@ android {
         versionName '1.0'
     }
 
+    // Clé de signature fournie par l'environnement (secrets GitHub) : jamais écrite dans le dépôt.
+    signingConfigs {
+        release {
+            def fichier = System.getenv('KEYSTORE_FILE')
+            if (fichier) {
+                storeFile file(fichier)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEYSTORE_PASSWORD')  // PKCS12 : même mot de passe
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
+            signingConfig signingConfigs.release
         }
     }
 
