@@ -49,8 +49,10 @@ pvesm status | awk 'NR>1 {print $1}' | grep -qx "$STORAGE" \
 
 echo "==> Modèle Debian 12"
 pveam update >/dev/null
-TEMPLATE="$(pveam available --section system | awk '/debian-12-standard/ {print $2}' | sort -V | tail -1)"
-[ -n "$TEMPLATE" ] || die "Aucun modèle debian-12-standard trouvé."
+ARCH="$(dpkg --print-architecture)"
+# Modèle Debian 12 correspondant à l'architecture de l'hôte (un modèle d'une autre architecture fait échouer la création).
+TEMPLATE="$(pveam available --section system | awk '$2 ~ /^debian-12-standard/ {print $2}' | grep "_${ARCH}[.]" | sort -V | tail -1)"
+[ -n "$TEMPLATE" ] || die "Aucun modèle debian-12-standard trouvé pour l'architecture $ARCH."
 pveam list "$TEMPLATE_STORAGE" | grep -q "$TEMPLATE" || pveam download "$TEMPLATE_STORAGE" "$TEMPLATE"
 
 NET="name=eth0,bridge=$BRIDGE,ip=$IP"
